@@ -339,6 +339,9 @@ app.post("/api/menu", requireAuth, requireRole("admin"), async (req, res) => {
   if (!name || !category || !price || !prepTime) {
     return res.status(400).json({ message: "Missing fields" });
   }
+    if (!(Number(price) > 0) || !(Number(prepTime) > 0)) {
+    return res.status(400).json({ message: "Price and prep time must be positive numbers" });
+  }
   const item = {
     id: createToken(),
     name,
